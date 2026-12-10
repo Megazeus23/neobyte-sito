@@ -41,7 +41,7 @@ Pagine generate: `/` e `/en/` (home), `/giochi/` e `/en/games/` (mappa dei mondi
    `python strumenti/immagini.py C:\percorso\originale.png sito/assets/img/giochi/<slug>/copertina.webp`
    (crea `copertina.webp` e `copertina.s.webp`; la piccola viene usata da sola sugli schermi piccoli).
 2. **Un elemento nuovo** in `dati/giochi.json`: copia quello di Sigilli e cambia i valori. Campi:
-   - obbligatori: `slug` (minuscolo con trattini), `nome`, `stato` (`in-sviluppo`, `in-arrivo`, `disponibile`), `motto`, `descrizioneBreve`, `descrizione`, `generi` (ognuno con `it` e `en`), `piattaforme` (`android`, `ios`, `pc`, `mac`, `linux`, `web`, `console`), `immagini.copertina`;
+   - obbligatori: `slug` (minuscolo con trattini), `nome` (una scritta sola, oppure `{ "it": …, "en": … }` se in inglese il gioco ha un altro nome), `stato` (`in-sviluppo`, `in-arrivo`, `disponibile`), `motto`, `descrizioneBreve`, `descrizione`, `generi` (ognuno con `it` e `en`), `piattaforme` (`android`, `ios`, `pc`, `mac`, `linux`, `web`, `console`), `immagini.copertina`;
    - facoltativi: `inEvidenza` (il mondo grande in home), `tema.accento` (colore del gioco), `tema.fontTitolo` (`"cinzel"`), `numeri`, `punti`, `scheda`, `note`, `immagini.icona`, `immagini.personaggio`, `immagini.condivisione` (1200×630 per i social), `immagini.schermate`, `immagini.vetrina`, `immagini.sequenza`, `trailer` (link YouTube o file video), `store`, `inArrivoSu`, `legali`.
 3. **Costruisci:** `node costruisci.mjs`. Se manca qualcosa (un testo in inglese, un'immagine, un link scritto male) si ferma e dice che cosa correggere.
 

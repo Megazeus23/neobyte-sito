@@ -1,7 +1,7 @@
 [
   {
     "slug": "sigilli-dell-eclisse",
-    "nome": "Sigilli dell'Eclisse",
+    "nome": { "it": "Sigilli dell'Eclisse", "en": "Seals of the Eclipse" },
     "inEvidenza": true,
     "stato": "in-arrivo",
     "tema": { "accento": "#f2a84b", "fontTitolo": "cinzel" },
@@ -22,7 +22,7 @@
       "en": [
         "The Eclipse Dragon has cast its Veil over six cities. The Guardian is waiting for you at the Bridge: gather your cards and free them, one by one.",
         "Under the Veil the cities have gone dark, and those who lived there have forgotten the dawn. Their guardians now fight for the Dragon. It is up to you to bring back the light.",
-        "Sigilli dell'Eclisse is a collectible fantasy card game: you win before the clash, by choosing your cards and their order, then the battle plays out on its own."
+        "Seals of the Eclipse is a collectible fantasy card game: you win before the clash, by choosing your cards and their order, then the battle plays out on its own."
       ]
     },
     "numeri": [

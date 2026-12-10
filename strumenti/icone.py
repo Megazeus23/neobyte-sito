@@ -57,7 +57,7 @@ def gioco(slug, titolo=None):
         raise SystemExit(f'In dati/giochi.json non c\'è un gioco con slug "{slug}".')
     im = g['immagini']
     file = lambda v: (v or {}).get('file', '') if isinstance(v, dict) or v is None else v
-    p = {'slug': slug, 'titolo': titolo or g['nome'], 'copertina': file(im.get('copertina')),
+    p = {'slug': slug, 'titolo': titolo or (g['nome'] if isinstance(g['nome'], str) else g['nome']['it']), 'copertina': file(im.get('copertina')),
          'icona': file(im.get('icona')), 'personaggio': file(im.get('personaggio')),
          'cinzel': '1' if (g.get('tema') or {}).get('fontTitolo') == 'cinzel' else '', 'logo': LOGO}
     uscita = IMG / 'giochi' / slug / 'condivisione.jpg'

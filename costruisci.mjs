@@ -128,11 +128,12 @@ const controllaImmagine = (g, slug, file, campo) => {
 
 const slugVisti = new Set();
 giochi.forEach((gioco, i) => {
-  const g = `Gioco n. ${i + 1}${gioco?.nome ? ` («${gioco.nome}»)` : ''}`;
+  const g = `Gioco n. ${i + 1}${gioco?.nome ? ` («${typeof gioco.nome === 'string' ? gioco.nome : gioco.nome.it || gioco.slug}»)` : ''}`;
   if (!gioco.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(gioco.slug)) return errore(`${g}: "slug" deve essere in minuscolo con trattini, per esempio "mio-gioco"`);
   if (slugVisti.has(gioco.slug)) errore(`${g}: lo slug "${gioco.slug}" è usato due volte`);
   slugVisti.add(gioco.slug);
   if (!gioco.nome) errore(`${g}: manca "nome"`);
+  else if (typeof gioco.nome !== 'string') bilingue(g, 'nome', gioco.nome);
   if (!STATI.includes(gioco.stato)) errore(`${g}: "stato" deve essere uno fra: ${STATI.join(', ')}`);
   bilingue(g, 'motto', gioco.motto);
   bilingue(g, 'descrizioneBreve', gioco.descrizioneBreve);
@@ -253,6 +254,8 @@ function immagine(c, slug, file, { alt = '', sizes = '100vw', classe = '', subit
 }
 
 const stileGioco = g => (g.tema?.accento ? ` style="--accento:${g.tema.accento}"` : '');
+// Il nome di un gioco nella lingua della pagina: "nome" è una stringa sola oppure { "it": …, "en": … }.
+const nomeGioco = (g, l) => (typeof g.nome === 'string' ? g.nome : g.nome[l]);
 const classeTitolo = g => (g.tema?.fontTitolo === 'cinzel' ? ' tipo-cinzel' : '');
 const etichettaStato = (c, g) => `<span class="stato stato--${g.stato}"><i aria-hidden="true"></i>${txt(c.t.stato[g.stato])}</span>`;
 
@@ -319,7 +322,7 @@ function schedaGioco(c, g) {
         <span class="scheda-img">${pianeta(c, g)}</span>
         <span class="scheda-corpo">
           ${etichettaStato(c, g)}
-          <strong class="scheda-nome${classeTitolo(g)}">${txt(g.nome)}</strong>
+          <strong class="scheda-nome${classeTitolo(g)}">${txt(nomeGioco(g, c.l))}</strong>
           <span class="scheda-motto">${txt(g.motto[c.l])}</span>
         </span>
       </a>
@@ -341,12 +344,12 @@ function inEvidenza(c, g) {
       <div data-appari>${scenaMondo(c, g, { classe: 'vetta-scena', altCopertina: im.copertina.alt[c.l], sizes: '(min-width: 980px) 660px, 100vw', sizesFigura: '(min-width: 980px) 360px, 60vw' })}</div>
       <div class="vetta-testo quadro" data-appari>
         <p class="vetta-sopra">${etichettaStato(c, g)}<span class="vetta-evidenza">${txt(c.t.giochi.inEvidenza)} · ${txt(c.t.giochi.mondo)} ${numeroMondo(g)}</span></p>
-        <h3 class="vetta-nome${classeTitolo(g)}"><a href="${esc(url)}">${txt(g.nome)}</a></h3>
+        <h3 class="vetta-nome${classeTitolo(g)}"><a href="${esc(url)}">${txt(nomeGioco(g, c.l))}</a></h3>
         <p class="vetta-motto">${txt(g.motto[c.l])}</p>
         <p class="vetta-breve">${txt(g.descrizioneBreve[c.l])}</p>
         ${pillole(c, g)}
         <div class="vetta-azioni">
-          <a class="bottone bottone--pieno" href="${esc(url)}">${txt(c.t.giochi.scopri)}${ICONE.freccia}<span class="solo-lettori">: ${txt(g.nome)}</span></a>
+          <a class="bottone bottone--pieno" href="${esc(url)}">${txt(c.t.giochi.scopri)}${ICONE.freccia}<span class="solo-lettori">: ${txt(nomeGioco(g, c.l))}</span></a>
           ${negozi(c, g, { compatto: true })}
         </div>
       </div>
@@ -584,7 +587,7 @@ function mappaStellare(c) {
     const g = mostrati[i];
     const stile = `--d:${d}%;--a:${ANGOLI[i]}deg;--giro:${80 + i * 45}s;--m:${(corpo / d * 100).toFixed(1)}%`;
     righe.push(g
-      ? `<div class="sistema-orbita" style="${stile}"><a class="sistema-corpo" href="${esc(c.vai(PERCORSO.gioco(c.l, g.slug)))}"${stileGioco(g)}>${pianeta(c, g, { sizes: '90px' })}<span class="sistema-nome">${txt(g.nome)}</span></a></div>`
+      ? `<div class="sistema-orbita" style="${stile}"><a class="sistema-corpo" href="${esc(c.vai(PERCORSO.gioco(c.l, g.slug)))}"${stileGioco(g)}>${pianeta(c, g, { sizes: '90px' })}<span class="sistema-nome">${txt(nomeGioco(g, c.l))}</span></a></div>`
       : `<div class="sistema-orbita sistema-orbita--vuota" style="${stile}" aria-hidden="true"><span class="sistema-corpo sistema-vuoto">?</span></div>`);
   }
   return `<div class="sistema" data-appari>
@@ -632,10 +635,10 @@ function trailer(c, g) {
   const copertina = immagine(c, g.slug, g.immagini.copertina.file, { alt: '', sizes: '(min-width: 1100px) 1000px, 92vw' });
   let dentro;
   if (yt) {
-    dentro = `<a class="trailer-avvio" href="https://www.youtube.com/watch?v=${yt[1]}" data-youtube="${yt[1]}" target="_blank" rel="noopener">${copertina}<span class="trailer-tasto">${ICONE.play}</span><span class="solo-lettori">${txt(c.t.gioco.guardaTrailer)}: ${txt(g.nome)}</span></a>
+    dentro = `<a class="trailer-avvio" href="https://www.youtube.com/watch?v=${yt[1]}" data-youtube="${yt[1]}" target="_blank" rel="noopener">${copertina}<span class="trailer-tasto">${ICONE.play}</span><span class="solo-lettori">${txt(c.t.gioco.guardaTrailer)}: ${txt(nomeGioco(g, c.l))}</span></a>
         <p class="nota">${txt(c.t.gioco.trailerNota)}</p>`;
   } else if (eUrl(g.trailer)) {
-    dentro = `<a class="trailer-avvio" href="${esc(g.trailer)}" target="_blank" rel="noopener">${copertina}<span class="trailer-tasto">${ICONE.play}</span><span class="solo-lettori">${txt(c.t.gioco.guardaTrailer)}: ${txt(g.nome)} (${txt(c.t.store.apreNuova)})</span></a>`;
+    dentro = `<a class="trailer-avvio" href="${esc(g.trailer)}" target="_blank" rel="noopener">${copertina}<span class="trailer-tasto">${ICONE.play}</span><span class="solo-lettori">${txt(c.t.gioco.guardaTrailer)}: ${txt(nomeGioco(g, c.l))} (${txt(c.t.store.apreNuova)})</span></a>`;
   } else {
     dentro = `<video class="trailer-video" controls preload="none" playsinline poster="${c.p}assets/img/giochi/${g.slug}/${esc(g.immagini.copertina.file)}"><source src="${c.p}assets/img/giochi/${g.slug}/${esc(g.trailer)}"></video>`;
   }
@@ -679,7 +682,7 @@ function paginaGioco(l, g) {
       <div class="g-eroe-testo">
         <p class="g-rotta"><b>${txt(c.t.giochi.mondo)} ${numeroMondo(g)}</b><span aria-hidden="true">//</span><span>${txt(tg.avvicinamento)}</span></p>
         <p class="g-eroe-sopra">${im.icona ? immagine(c, g.slug, im.icona, { alt: '', sizes: '64px', classe: 'g-icona', subito: true }) : ''}${etichettaStato(c, g)}</p>
-        <h1 id="t-gioco" class="g-nome${classeTitolo(g)}">${txt(g.nome)}</h1>
+        <h1 id="t-gioco" class="g-nome${classeTitolo(g)}">${txt(nomeGioco(g, c.l))}</h1>
         <p class="g-motto">${txt(g.motto[l])}</p>
         ${pillole(c, g)}
         ${negozi(c, g)}
@@ -693,7 +696,7 @@ function paginaGioco(l, g) {
     </div>
   </section>
 
-  ${(g.numeri || []).length ? `<section class="numeri" aria-label="${txt(g.nome)}">
+  ${(g.numeri || []).length ? `<section class="numeri" aria-label="${txt(nomeGioco(g, c.l))}">
     <ul class="contenitore numeri-riga">
       ${g.numeri.map(n => `<li data-appari><b>${txt(n.valore)}</b><span>${txt(n.etichetta[l])}</span></li>`).join('')}
     </ul>
@@ -759,7 +762,7 @@ function paginaGioco(l, g) {
         ${legali.length ? `<h3 class="titolo-piccolo">${txt(tg.legali)}</h3><ul class="legali">${legali.join('')}</ul>` : ''}
         <p class="nota">${txt(tg.assistenza)}: <a href="mailto:${esc(studio.email.contatti)}">${esc(studio.email.contatti)}</a></p>
         ${faq.length ? `<p class="nota"><a href="${esc(c.vai(PERCORSO.assistenza(l)))}">${txt(c.t.assistenza.domande || c.t.nav.assistenza)}</a></p>` : ''}
-        ${condividi(c, g.nome)}
+        ${condividi(c, nomeGioco(g, c.l))}
       </div>
     </div>
   </section>
@@ -791,10 +794,10 @@ function paginaGioco(l, g) {
   const dOg = dimensioni(join(cartellaImg(g.slug), fileOg));
   pagina({
     c, percorso, alternative, corpo, classe: 'p-gioco', stile: stileGioco(g),
-    titolo: `${g.nome} — ${studio.nome}`, descrizione: g.descrizioneBreve[l],
+    titolo: `${nomeGioco(g, l)} — ${studio.nome}`, descrizione: g.descrizioneBreve[l],
     og: { url: `${BASE}/assets/img/giochi/${g.slug}/${fileOg}`, l: dOg.l, a: dOg.a, alt: im.copertina.alt[l] },
     jsonld: {
-      '@context': 'https://schema.org', '@type': 'VideoGame', name: g.nome, description: g.descrizioneBreve[l],
+      '@context': 'https://schema.org', '@type': 'VideoGame', name: nomeGioco(g, l), description: g.descrizioneBreve[l],
       url: c.assoluto(percorso), image: `${BASE}/assets/img/giochi/${g.slug}/${fileOg}`, genre: g.generi[l],
       gamePlatform: g.piattaforme.map(p => testi.en.piattaforme[p]),
       author: { '@type': 'Organization', name: studio.nome, url: BASE + '/' },
@@ -861,7 +864,7 @@ function paginaVoce(l, v) {
         ${v.testo[l].map((p, i) => `<p class="${i === 0 ? 'racconto-primo' : ''}">${txt(p)}</p>`).join('\n        ')}
       </div>
       <div class="azioni voce-azioni">
-        ${g ? `<a class="bottone bottone--pieno" href="${esc(c.vai(PERCORSO.gioco(l, g.slug)))}">${txt(c.t.diario.vaiAlGioco)}${ICONE.freccia}<span class="solo-lettori">: ${txt(g.nome)}</span></a>` : ''}
+        ${g ? `<a class="bottone bottone--pieno" href="${esc(c.vai(PERCORSO.gioco(l, g.slug)))}">${txt(c.t.diario.vaiAlGioco)}${ICONE.freccia}<span class="solo-lettori">: ${txt(nomeGioco(g, c.l))}</span></a>` : ''}
         ${condividi(c, v.titolo[l])}
       </div>
     </div>
@@ -911,7 +914,7 @@ function paginaAssistenza(l) {
         </details>`;
   const gruppi = [
     { titolo: c.t.assistenza.generali, stile: '', classe: '', voci: faq.filter(q => !q.gioco) },
-    ...giochi.map(g => ({ titolo: g.nome, stile: stileGioco(g), classe: classeTitolo(g), voci: faq.filter(q => q.gioco === g.slug) })),
+    ...giochi.map(g => ({ titolo: nomeGioco(g, c.l), stile: stileGioco(g), classe: classeTitolo(g), voci: faq.filter(q => q.gioco === g.slug) })),
   ].filter(x => x.voci.length);
   const corpo = `
   <section class="sezione sezione--prima" aria-labelledby="t-assistenza">
@@ -986,7 +989,7 @@ function testoKit() {
     for (const g of giochi) {
       const store = NEGOZI.filter(n => g.store?.[n.chiave]).map(n => `${t.store.disponibileSu} ${n.nome}: ${g.store[n.chiave]}`);
       const presto = NEGOZI.filter(n => !g.store?.[n.chiave] && (g.inArrivoSu || []).includes(n.chiave)).map(n => `${t.store.prestoSu} ${n.nome}`);
-      righe.push(g.nome.toUpperCase(), g.motto[l], '', ...g.descrizione[l], '',
+      righe.push(nomeGioco(g, l).toUpperCase(), g.motto[l], '', ...g.descrizione[l], '',
         `${t.gioco.genere}: ${g.generi[l].join(', ')}`, `${t.gioco.piattaforme}: ${g.piattaforme.map(p => t.piattaforme[p]).join(', ')}`,
         `${t.gioco.stato}: ${t.stato[g.stato]}`, ...store, ...presto, `${t.stampa.pagina}: ${BASE}/${PERCORSO.gioco(l, g.slug)}`, '');
     }
@@ -1058,7 +1061,7 @@ function paginaStampa(l, pesoKit) {
 
   ${giochi.map((g, i) => `<section class="sezione sezione--stretta"${stileGioco(g)} aria-labelledby="t-st-${g.slug}">
     <div class="contenitore">
-      <div class="blocco-testa" data-appari><p class="vetta-sopra">${etichettaStato(c, g)}<span class="vetta-evidenza">${txt(c.t.giochi.mondo)} ${numeroMondo(g)}</span></p><h2 class="stampa-nome${classeTitolo(g)}" id="t-st-${g.slug}">${txt(g.nome)}</h2></div>
+      <div class="blocco-testa" data-appari><p class="vetta-sopra">${etichettaStato(c, g)}<span class="vetta-evidenza">${txt(c.t.giochi.mondo)} ${numeroMondo(g)}</span></p><h2 class="stampa-nome${classeTitolo(g)}" id="t-st-${g.slug}">${txt(nomeGioco(g, c.l))}</h2></div>
     </div>
     <div class="contenitore fondo-gioco">
       <div class="fondo-colonna quadro" data-appari>
