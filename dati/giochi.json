@@ -10,8 +10,8 @@
       "en": "Free six cities from the Veil of the Eclipse with fantasy cards that evolve."
     },
     "descrizioneBreve": {
-      "it": "Gioco di carte fantasy da collezionare: 78 carte, ognuna in quattro forme. Componi le squadre, libera le città, abbatti i boss.",
-      "en": "A collectible fantasy card game: 78 cards, each in four forms. Build your squads, free the cities, bring down the bosses."
+      "it": "Gioco di carte fantasy da collezionare: 86 carte, ognuna in quattro forme. Componi le squadre, libera le città, abbatti i boss.",
+      "en": "A collectible fantasy card game: 86 cards, each in four forms. Build your squads, free the cities, bring down the bosses."
     },
     "descrizione": {
       "it": [
@@ -26,7 +26,7 @@
       ]
     },
     "numeri": [
-      { "valore": "78", "etichetta": { "it": "carte da collezionare", "en": "cards to collect" } },
+      { "valore": "86", "etichetta": { "it": "carte da collezionare", "en": "cards to collect" } },
       { "valore": "4", "etichetta": { "it": "forme per ogni carta", "en": "forms for every card" } },
       { "valore": "6", "etichetta": { "it": "città da liberare", "en": "cities to free" } },
       { "valore": "42", "etichetta": { "it": "quartieri da esplorare", "en": "districts to explore" } },
