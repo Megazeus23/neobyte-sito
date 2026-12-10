@@ -46,10 +46,10 @@
   },
   {
     "gioco": "sigilli-dell-eclisse",
-    "domanda": { "it": "Quando esce Sigilli dell'Eclisse?", "en": "When is Seals of the Eclipse coming out?" },
+    "domanda": { "it": "Sigilli dell'Eclisse è già uscito?", "en": "Is Seals of the Eclipse out yet?" },
     "risposta": {
-      "it": ["È in arrivo su Google Play, per telefoni Android. La data non è ancora annunciata: quando ci sarà, la troverai nel Diario di bordo e nella pagina del gioco."],
-      "en": ["It is coming to Google Play, for Android phones. The date has not been announced yet: when there is one, you will find it in the Ship's log and on the game page."]
+      "it": ["Sì. È su Google Play dal 9 dicembre 2026, per telefoni e tablet Android. Il link è nella pagina del gioco."],
+      "en": ["Yes. It has been on Google Play since 9 December 2026, for Android phones and tablets. You will find the link on the game page."]
     },
     "link": { "etichetta": { "it": "Vai alla pagina del gioco", "en": "Go to the game page" }, "pagina": "gioco:sigilli-dell-eclisse" }
   },

@@ -85,6 +85,7 @@
     "gioco": {
       "indietro": "Mappa dei mondi",
       "avvicinamento": "In avvicinamento",
+      "orbita": "In orbita",
       "superficie": "Vista dalla superficie",
       "ilGioco": "Il mondo",
       "caratteristiche": "Cosa ti aspetta",
@@ -307,6 +308,7 @@
     "gioco": {
       "indietro": "World map",
       "avvicinamento": "On approach",
+      "orbita": "In orbit",
       "superficie": "View from the surface",
       "ilGioco": "The world",
       "caratteristiche": "What awaits you",

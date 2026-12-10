@@ -110,7 +110,7 @@ for (const l of LINGUE) {
   const t = testi[l] || {};
   if (!Array.isArray(t.hero?.motto) || !t.hero.motto.length) errore(`testi.json (${l}): manca "hero.motto" (elenco di frasi)`);
   if (!Array.isArray(t.hero?.telemetria) || t.hero.telemetria.length < 3) errore(`testi.json (${l}): "hero.telemetria" deve avere 3 voci`);
-  for (const [a, b] of [['hero', 'scorri'], ['giochi', 'mondo'], ['studio', 'direttive'], ['gioco', 'avvicinamento'], ['gioco', 'superficie'], ['nav', 'diario'], ['nav', 'assistenza'], ['nav', 'stampa'], ['nav', 'menu'], ['diario', 'titolo'], ['assistenza', 'titolo'], ['stampa', 'titolo'], ['mappa', 'titolo'], ['condividi', 'azione'], ['meta', 'titoloDiario'], ['meta', 'titoloAssistenza'], ['meta', 'titoloStampa']]) if (!t[a]?.[b]) errore(`testi.json (${l}): manca "${a}.${b}"`);
+  for (const [a, b] of [['hero', 'scorri'], ['giochi', 'mondo'], ['studio', 'direttive'], ['gioco', 'avvicinamento'], ['gioco', 'orbita'], ['gioco', 'superficie'], ['nav', 'diario'], ['nav', 'assistenza'], ['nav', 'stampa'], ['nav', 'menu'], ['diario', 'titolo'], ['assistenza', 'titolo'], ['stampa', 'titolo'], ['mappa', 'titolo'], ['condividi', 'azione'], ['meta', 'titoloDiario'], ['meta', 'titoloAssistenza'], ['meta', 'titoloStampa']]) if (!t[a]?.[b]) errore(`testi.json (${l}): manca "${a}.${b}"`);
 }
 
 const cartellaImg = slug => join(USCITA, 'assets', 'img', 'giochi', slug);
@@ -680,7 +680,7 @@ function paginaGioco(l, g) {
     ${scenaMondo(c, g, { classe: 'g-scena', sizes: '(min-width: 980px) 980px, 140vw', sizesFigura: '(min-width: 980px) 470px, 62vw', subito: true })}
     <div class="contenitore g-eroe-dentro">
       <div class="g-eroe-testo">
-        <p class="g-rotta"><b>${txt(c.t.giochi.mondo)} ${numeroMondo(g)}</b><span aria-hidden="true">//</span><span>${txt(tg.avvicinamento)}</span></p>
+        <p class="g-rotta"><b>${txt(c.t.giochi.mondo)} ${numeroMondo(g)}</b><span aria-hidden="true">//</span><span>${txt(g.stato === 'disponibile' ? tg.orbita : tg.avvicinamento)}</span></p>
         <p class="g-eroe-sopra">${im.icona ? immagine(c, g.slug, im.icona, { alt: '', sizes: '64px', classe: 'g-icona', subito: true }) : ''}${etichettaStato(c, g)}</p>
         <h1 id="t-gioco" class="g-nome${classeTitolo(g)}">${txt(nomeGioco(g, c.l))}</h1>
         <p class="g-motto">${txt(g.motto[l])}</p>

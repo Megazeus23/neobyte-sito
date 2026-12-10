@@ -3,7 +3,7 @@
     "slug": "sigilli-dell-eclisse",
     "nome": { "it": "Sigilli dell'Eclisse", "en": "Seals of the Eclipse" },
     "inEvidenza": true,
-    "stato": "in-arrivo",
+    "stato": "disponibile",
     "tema": { "accento": "#f2a84b", "fontTitolo": "cinzel" },
     "motto": {
       "it": "Libera sei città dal Velo dell'Eclisse con carte fantasy che evolvono.",
@@ -144,14 +144,14 @@
     },
     "trailer": "",
     "store": {
-      "googlePlay": "",
+      "googlePlay": "https://play.google.com/store/apps/details?id=it.sigillidelleclisse.game",
       "appStore": "",
       "steam": "",
       "epic": "",
       "itch": "",
       "altro": []
     },
-    "inArrivoSu": ["googlePlay"],
+    "inArrivoSu": [],
     "legali": {
       "privacy": "/giochi/sigilli-dell-eclisse/privacy/",
       "termini": "/giochi/sigilli-dell-eclisse/termini/",
