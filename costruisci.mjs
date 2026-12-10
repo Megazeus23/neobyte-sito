@@ -658,7 +658,10 @@ function paginaGioco(l, g) {
   const legali = LEGALI.filter(k => g.legali?.[k]).map(k => {
     const u = g.legali[k];
     const esterno = eUrl(u);
-    return `<li><a href="${esc(esterno ? u : c.p + u.replace(/^\//, ''))}"${esterno ? ' target="_blank" rel="noopener"' : ''}>${txt(tg[k])}${esterno ? `${ICONE.fuori}<span class="solo-lettori"> (${txt(c.t.store.apreNuova)})</span>` : ICONE.freccia}</a></li>`;
+    // Pagina del sito: fuori dall'italiano, se c'è la sua versione nella lingua della pagina (…/privacy/en/), il link va lì.
+    const interno = esterno ? '' : u.replace(/^\//, '');
+    const tradotta = !esterno && l !== 'it' && /\/$/.test(interno) && existsSync(join(USCITA, interno, l, 'index.html')) ? `${interno}${l}/` : interno;
+    return `<li><a href="${esc(esterno ? u : c.p + tradotta)}"${esterno ? ' target="_blank" rel="noopener"' : ''}>${txt(tg[k])}${esterno ? `${ICONE.fuori}<span class="solo-lettori"> (${txt(c.t.store.apreNuova)})</span>` : ICONE.freccia}</a></li>`;
   });
   const righeScheda = [
     [tg.genere, g.generi[l].join(', ')],
