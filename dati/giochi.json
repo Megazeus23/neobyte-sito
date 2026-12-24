@@ -17,12 +17,12 @@
       "it": [
         "Il Drago dell'Eclisse ha steso il suo Velo su sei città. La Guardiana ti aspetta al Ponte: raduna le tue carte e liberale, una a una.",
         "Sotto il Velo le città si sono spente e chi le abitava ha dimenticato l'alba. I guardiani ora combattono per il Drago. Tocca a te riportare la luce.",
-        "Sigilli dell'Eclisse è un gioco di carte fantasy da collezionare: prepari la vittoria prima dello scontro, scegliendo le carte e il loro ordine, poi la battaglia va da sola."
+        "Sigilli dell'Eclisse è un gioco di carte fantasy da collezionare: prepari le squadre prima dello scontro, poi a ogni turno giochi le carte dalla tua mano."
       ],
       "en": [
-        "The Eclipse Dragon has cast its Veil over six cities. The Guardian is waiting for you at the Bridge: gather your cards and free them, one by one.",
+        "The Eclipse Dragon has cast its Veil over six cities. The Warden is waiting for you at the Bridge: gather your cards and free them, one by one.",
         "Under the Veil the cities have gone dark, and those who lived there have forgotten the dawn. Their guardians now fight for the Dragon. It is up to you to bring back the light.",
-        "Seals of the Eclipse is a collectible fantasy card game: you win before the clash, by choosing your cards and their order, then the battle plays out on its own."
+        "Seals of the Eclipse is a collectible fantasy card game: you build your squads before the clash, then each turn you play cards from your hand."
       ]
     },
     "numeri": [
@@ -43,8 +43,8 @@
       {
         "titolo": { "it": "Componi le squadre", "en": "Build your squads" },
         "testo": {
-          "it": "Ogni carta ha un'abilità che scatta da sola in battaglia: colpi, veleni, scudi, cure e perfino carte che rialzano una squadra caduta. 31 combo tra carte precise e un bonus per le carte dello stesso regno.",
-          "en": "Every card has an ability that triggers on its own in battle: strikes, poisons, shields, heals, even cards that raise a fallen squad. 31 combos between specific cards, plus a bonus for cards of the same realm."
+          "it": "Ogni carta ha un'abilità che scatta quando la giochi in battaglia: colpi, veleni, scudi, cure e perfino carte che rialzano una squadra caduta. 31 combo tra carte precise e un bonus per le carte dello stesso regno.",
+          "en": "Every card has an ability that triggers when you play it in battle: strikes, poisons, shields, heals, even cards that raise a fallen squad. 31 combos between specific cards, plus a bonus for cards of the same realm."
         }
       },
       {
@@ -55,10 +55,10 @@
         }
       },
       {
-        "titolo": { "it": "Sfida l'Arena, abbatti i boss", "en": "Fight in the Arena, bring down bosses" },
+        "titolo": { "it": "Sfida l'Arena", "en": "Fight in the Arena" },
         "testo": {
-          "it": "Dal livello 30, ogni settimana sfida nell'Arena gli avversari vicini a te in classifica. Abbatti un Boss condiviso insieme agli altri giocatori entro un'ora: se cade, la sua carta va a chi ha fatto più danni.",
-          "en": "From level 30, every week you challenge the players ranked closest to you in the Arena. Bring down a shared Boss together with other players within an hour: if it falls, its card goes to whoever dealt the most damage."
+          "it": "Dal livello 20, ogni settimana sfida nell'Arena gli avversari vicini a te in classifica. Ci sono anche le arene brevi: durano 3 giorni e ognuna ha la sua regola.",
+          "en": "From level 20, every week you challenge the players ranked closest to you in the Arena. There are short arenas too: they last 3 days and each one has its own rule."
         }
       }
     ],
@@ -100,18 +100,18 @@
         "file": "guardiana.webp",
         "alt": {
           "it": "La Guardiana del Sigillo, in armatura, con spada e scudo",
-          "en": "The Guardian of the Seal, in armour, with sword and shield"
+          "en": "The Seal Warden, in armour, with sword and shield"
         }
       },
       "condivisione": "condivisione.jpg",
       "schermate": [
-        { "file": "schermate/01-casa.webp", "alt": { "it": "La schermata principale con la Guardiana sul Ponte", "en": "The main screen with the Guardian on the Bridge" } },
+        { "file": "schermate/01-casa.webp", "alt": { "it": "La schermata principale con la Guardiana sul Ponte", "en": "The main screen with the Warden on the Bridge" } },
         { "file": "schermate/02-mappa.webp", "alt": { "it": "La mappa della campagna con le città da liberare", "en": "The campaign map with the cities to free" } },
         { "file": "schermate/03-quartiere.webp", "alt": { "it": "Un quartiere della Città dell'Eclisse con il suo guardiano", "en": "A district of the City of the Eclipse with its guardian" } },
         { "file": "schermate/04-battaglia.webp", "alt": { "it": "Una battaglia: tre squadre di carte contro il Golem di Basalto", "en": "A battle: three squads of cards against the Basalt Golem" } },
         { "file": "schermate/05-carta-t4.webp", "alt": { "it": "La scheda di una carta Leggendaria alla quarta forma", "en": "The details of a Legendary card in its fourth form" } },
         { "file": "schermate/06-evocazione.webp", "alt": { "it": "Un'evocazione di dieci carte", "en": "A summon of ten cards" } },
-        { "file": "schermate/07-boss.webp", "alt": { "it": "L'incontro con un boss, presentato dalla Guardiana", "en": "A boss encounter, introduced by the Guardian" } },
+        { "file": "schermate/07-boss.webp", "alt": { "it": "L'incontro con un boss, presentato dalla Guardiana", "en": "A boss encounter, introduced by the Warden" } },
         { "file": "schermate/08-boss-condivisi.webp", "alt": { "it": "Un Boss condiviso con la classifica dei danni", "en": "A shared Boss with the damage ranking" } }
       ],
       "vetrina": {
@@ -121,24 +121,24 @@
           "en": "Heroes, beasts and dragons from six realms. Every card has its own role, ability and artwork."
         },
         "immagini": [
-          { "file": "carte/carta-94-t4.webp", "nome": "Idra delle Profondità", "alt": { "it": "Carta: Idra delle Profondità", "en": "Card: Idra delle Profondità, a many-headed sea hydra" } },
-          { "file": "carte/carta-27-t4.webp", "nome": "Salamandra del Torrente", "alt": { "it": "Carta: Salamandra del Torrente", "en": "Card: Salamandra del Torrente, a blue river salamander" } },
-          { "file": "carte/carta-09-t4.webp", "nome": "Guardiana del Sigillo", "alt": { "it": "Carta: Guardiana del Sigillo", "en": "Card: Guardiana del Sigillo, an armoured guardian" } },
-          { "file": "carte/carta-90-t4.webp", "nome": "Fenice dell'Alba", "alt": { "it": "Carta: Fenice dell'Alba", "en": "Card: Fenice dell'Alba, a golden phoenix" } },
-          { "file": "carte/carta-68-t4.webp", "nome": "Golem di Basalto", "alt": { "it": "Carta: Golem di Basalto", "en": "Card: Golem di Basalto, a golem of molten rock" } }
+          { "file": "carte/carta-94-t4.webp", "nome": { "it": "Idra delle Profondità", "en": "Hydra of the Deep" }, "alt": { "it": "Carta: Idra delle Profondità", "en": "Card: Hydra of the Deep, a many-headed sea hydra" } },
+          { "file": "carte/carta-27-t4.webp", "nome": { "it": "Salamandra del Torrente", "en": "Torrent Salamander" }, "alt": { "it": "Carta: Salamandra del Torrente", "en": "Card: Torrent Salamander, a blue river salamander" } },
+          { "file": "carte/carta-09-t4.webp", "nome": { "it": "Guardiana del Sigillo", "en": "Seal Warden" }, "alt": { "it": "Carta: Guardiana del Sigillo", "en": "Card: Seal Warden, an armoured guardian" } },
+          { "file": "carte/carta-90-t4.webp", "nome": { "it": "Fenice dell'Alba", "en": "Dawn Phoenix" }, "alt": { "it": "Carta: Fenice dell'Alba", "en": "Card: Dawn Phoenix, a golden phoenix" } },
+          { "file": "carte/carta-68-t4.webp", "nome": { "it": "Golem di Basalto", "en": "Basalt Golem" }, "alt": { "it": "Carta: Golem di Basalto", "en": "Card: Basalt Golem, a golem of molten rock" } }
         ]
       },
       "sequenza": {
         "titolo": { "it": "Una carta, quattro forme", "en": "One card, four forms" },
         "testo": {
           "it": "Unisci le copie e guarda la carta crescere: a ogni evoluzione cambia l'illustrazione. Qui la Viverna dei Cristalli, dalla prima forma alla quarta.",
-          "en": "Merge copies and watch the card grow: the artwork changes with every evolution. Here is the Viverna dei Cristalli, from its first form to its fourth."
+          "en": "Merge copies and watch the card grow: the artwork changes with every evolution. Here is the Crystal Wyvern, from its first form to its fourth."
         },
         "immagini": [
-          { "file": "carte/carta-85-t1.webp", "nome": { "it": "Forma 1", "en": "Form 1" }, "alt": { "it": "Viverna dei Cristalli, prima forma", "en": "Viverna dei Cristalli, first form" } },
-          { "file": "carte/carta-85-t2.webp", "nome": { "it": "Forma 2", "en": "Form 2" }, "alt": { "it": "Viverna dei Cristalli, seconda forma", "en": "Viverna dei Cristalli, second form" } },
-          { "file": "carte/carta-85-t3.webp", "nome": { "it": "Forma 3", "en": "Form 3" }, "alt": { "it": "Viverna dei Cristalli, terza forma", "en": "Viverna dei Cristalli, third form" } },
-          { "file": "carte/carta-85-t4.webp", "nome": { "it": "Forma 4", "en": "Form 4" }, "alt": { "it": "Viverna dei Cristalli, quarta forma", "en": "Viverna dei Cristalli, fourth form" } }
+          { "file": "carte/carta-85-t1.webp", "nome": { "it": "Forma 1", "en": "Form 1" }, "alt": { "it": "Viverna dei Cristalli, prima forma", "en": "Crystal Wyvern, first form" } },
+          { "file": "carte/carta-85-t2.webp", "nome": { "it": "Forma 2", "en": "Form 2" }, "alt": { "it": "Viverna dei Cristalli, seconda forma", "en": "Crystal Wyvern, second form" } },
+          { "file": "carte/carta-85-t3.webp", "nome": { "it": "Forma 3", "en": "Form 3" }, "alt": { "it": "Viverna dei Cristalli, terza forma", "en": "Crystal Wyvern, third form" } },
+          { "file": "carte/carta-85-t4.webp", "nome": { "it": "Forma 4", "en": "Form 4" }, "alt": { "it": "Viverna dei Cristalli, quarta forma", "en": "Crystal Wyvern, fourth form" } }
         ]
       }
     },
